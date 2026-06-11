@@ -1,0 +1,69 @@
+Invoke-RestMethod -Uri "http://localhost/game-tracker/backend/register.php" `
+  -Method Post `
+  -ContentType "application/json; charset=utf-8" `
+  -Body '{"username": "student_test", "password": "securepassword123"}'
+
+
+Invoke-RestMethod -Uri "http://localhost/game-tracker/backend/login.php" `
+  -Method Post `
+  -ContentType "application/json; charset=utf-8" `
+  -Body '{"username": "student_test", "password": "securepassword123"}'
+
+
+try {
+    Invoke-RestMethod -Uri "http://localhost/game-tracker/backend/games.php" -Method Get
+} catch {
+    $_.Exception.Response
+}
+
+
+Invoke-RestMethod -Uri "http://localhost/game-tracker/backend/games.php" `
+  -Method Post `
+  -Headers @{ "Authorization" = "5" } `
+  -ContentType "application/json; charset=utf-8" `
+  -Body '{"title": "Cyberpunk 2077", "platform": "PC", "genre": "RPG", "status": "In progress", "rating": 9}'
+
+
+Invoke-RestMethod -Uri "http://localhost/game-tracker/backend/games.php" `
+  -Method Get `
+  -Headers @{ "Authorization" = "5" }
+
+
+
+FOR MAC
+
+
+
+curl -X POST "http://localhost/game-tracker/backend/register.php" \
+     -H "Content-Type: application/json" \
+     -d '{"username": "mac_user", "password": "macpassword"}'
+
+
+
+curl -X POST "http://localhost/game-tracker/backend/login.php" \
+     -H "Content-Type: application/json" \
+     -d '{"username": "mac_user", "password": "macpassword"}'
+
+
+curl -i -X GET "http://localhost/game-tracker/backend/games.php"
+
+
+
+curl -X POST "http://localhost/game-tracker/backend/games.php" \
+     -H "Authorization: 6" \
+     -H "Content-Type: application/json" \
+     -d '{"title": "The Witcher 3", "platform": "PS5", "genre": "RPG", "status": "Completed", "rating": 10}'
+
+
+curl -X GET "http://localhost/game-tracker/backend/games.php" \
+     -H "Authorization: 6"
+
+
+
+
+
+ALL USERS - 
+
+ & "D:\xampp\mysql\bin\mysql.exe" -u root -e "SELECT id, username FROM game_tracker.users;"
+
+/Applications/XAMPP/xamppfiles/bin/mysql -u root -e "SELECT id, username FROM game_tracker.users;"
